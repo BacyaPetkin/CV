@@ -7,98 +7,83 @@
 \cvheader{Roman Dugaev}{Software Engineer · C++ / Python · Networking \& Backend}
 
 \section*{Profile}
-Software engineer working with C++ and Python on data-transfer protocols,
-asynchronous services and data-processing systems. Experienced in rewriting
-legacy libraries and building new services, from native networking code to
-Python APIs and delivery tooling. Background in telecommunications, SDR and FPGA
-hardware.
+I’ve built C++ networking libraries and Python backend services since 2021.
+I specialize in reliable file transfer and asynchronous data processing.
+My earlier work focused on digital radio signal processing and FPGA board design.
 
 \section*{Experience}
 \cventry{DEXOR — IT Systems Engineer}{February 2021 — present}{Köthen, Germany · Remote collaboration}
-Develop and maintain networking libraries and Python backend services.
-Work across implementation, integration, testing, packaging and CI/CD.
 
-\cventry{Data-transfer protocols \& transport libraries}{}{C++, Python, Asio, TCP/UDP, nanobind, CMake, Conan}
+\cventry{Data transfer protocols}{}{C++, Asio, TCP/UDP, Python, asyncio, nanobind}
 \begin{itemize}
-  \item Rewrote legacy RSDT and DMTP libraries and their shared protocol,
-    interface and transport layers; maintained point-to-point and
-    point-to-multipoint data-transfer code.
-  \item Developed PBTP and RSDT-X: asynchronous C++ transports using parallel
-    TCP streams and reliable UDP delivery, with coroutine-based networking,
-    bounded buffers and worker scheduling.
-  \item Built Python bindings and transport-py, a shared asyncio API
-    with validated configuration; automated native-wheel packaging and tests.
+  \item Rewrote the RSDT and DMTP libraries and their shared interfaces.
+    Maintained support for point-to-point and point-to-multipoint transfers.
+  \item Developed two asynchronous C++ libraries. PBTP distributes data across
+    parallel TCP connections and restores block order at the receiver.
+    RSDT-X uses acknowledgments and retransmissions for reliable delivery over UDP.
+  \item Built a common Python API for both libraries using asyncio.
+    Automated testing and packaging of Python wheels with native C++ extensions.
 \end{itemize}
 
-\cventry{DataClone — file-transfer platform}{}{Collaborative development · Python, FastAPI, PostgreSQL, Redis, WebSockets}
+\cventry{DataClone — file transfer platform}{}{Python, FastAPI, PostgreSQL, Redis, WebSocket, ZeroMQ}
 \begin{itemize}
-  \item Co-developed the backend, host agents, transfer runtime, messaging
-    library, shared contracts and Python client packaging across six projects:
-    backend-py, agent-py, transfer-py, tunnel-py, contracts-py and client-py.
-  \item Contributed to filesystem scanning and watching, revisioned metadata,
-    transfer-process orchestration, file batching and progress reporting.
-  \item Integrated native PBTP/RSDT-X transports with asyncio services,
-    WebSocket control channels, ZeroMQ IPC and typed Pydantic contracts.
+  \item Co-developed the backend and host agents that monitor filesystem changes
+    and transfer files between machines.
+  \item Worked on file batching, transfer process management and progress reporting.
+  \item Integrated PBTP and RSDT-X into asynchronous Python services.
+    Used WebSocket connections for control messages and ZeroMQ for interprocess communication.
 \end{itemize}
 
-\cventry{Aerodata DataCore — data-processing platform}{}{Python, FastAPI, SQLModel/SQLAlchemy, PostgreSQL, Temporal, Docker}
+\cventry{Aerodata DataCore — aviation and maritime data processing}{}{Python, FastAPI, SQLAlchemy, PostgreSQL, Temporal, Docker}
 \begin{itemize}
-  \item Developed transformation, import, database and backend components for
-    aviation and maritime data, including schema validation, HSQLDB-to-SQLite
-    transformation, ZeroMQ streaming and PostgreSQL import integration.
-  \item Built APIs for flights, vessels, files and processing tasks, with
-    JWT/Keycloak authentication, role-based access and S3-compatible storage.
-  \item Orchestrated containerized validation, transformation and import
-    through Temporal, with retries, cancellation and task-status tracking.
+  \item Built a pipeline to import data from HSQLDB into PostgreSQL with schema
+    validation and intermediate storage in SQLite.
+  \item Developed APIs for flights, vessels, files and processing jobs.
+    Integrated Keycloak authentication and role-based access control.
+  \item Used Temporal to run validation, transformation and import in Docker
+    containers. Added automatic retries, cancellation and job status tracking.
 \end{itemize}
 
 \newpage
 \section*{Technical skills}
-\cvskill{Core languages}{C++17–23, C++26 in recent transport libraries; Python 3.11+,
-  asyncio, typing and Pydantic.}
-\cvskill{Networking}{TCP/UDP, Asio/Boost.Asio, coroutines, multithreading,
-  POSIX/Linux, WebSockets, ZeroMQ, Protobuf and gRPC.}
-\cvskill{Backend \& data}{FastAPI, SQLAlchemy/SQLModel, PostgreSQL, SQLite,
-  Redis, Temporal, S3-compatible storage; earlier work with InfluxDB.}
-\cvskill{Build \& delivery}{CMake, Conan, nanobind, Python packaging,
-  PyInstaller, Docker/Compose, Git, GitLab CI and GitHub Actions.}
-\cvskill{Testing \& tools}{GoogleTest, pytest, Linux, Bash, Jupyter,
-  Plotly and technical documentation.}
-\cvskill{User interfaces}{Practical experience with React and TypeScript
-  for straightforward web UIs; PySide and QML for desktop tools.}
-\cvskill{Rust — beginner}{Learning through personal experiments with
-  Tokio, UDP networking, packet serialization and asynchronous tests.}
-\cvskill{AI-assisted development}{AI coding agents and chats as part of
-  the development workflow.}
+\cvskill{Programming languages}{C++17–23, C++26 in recent networking libraries, Python 3.11+.}
+\cvskill{Systems \& networking}{Linux, POSIX, multithreading, coroutines, Asio,
+  Boost.Asio, asyncio, TCP/UDP, WebSocket, ZeroMQ, Protobuf, gRPC.}
+\cvskill{Backend}{FastAPI, Pydantic, SQLAlchemy, SQLModel, Temporal.}
+\cvskill{Databases \& storage}{PostgreSQL, SQLite, Redis, InfluxDB, S3-compatible storage.}
+\cvskill{Build \& automation}{CMake, Conan, nanobind, PyInstaller, Docker, Docker Compose,
+  Git, GitLab CI, GitHub Actions, Bash.}
+\cvskill{Testing and data analysis}{GoogleTest, pytest, Jupyter, Plotly.}
+\cvskill{User interfaces}{React and TypeScript for simple web interfaces, PySide and QML for desktop applications.}
+\cvskill{Rust — beginner}{Learning Rust through a UDP networking project using Tokio and asynchronous tests.}
+\cvskill{AI-assisted development}{I use coding agents and chat assistants in my daily work.}
 
-\section*{Earlier engineering work}
-\cventry{Manufacturing tools \& web applications}{DEXOR}{Python, PySide/QML, React/TypeScript}
+\section*{Other projects}
+\cventry{Manufacturing test software \& web applications}{DEXOR}{Python, PySide, QML, React, TypeScript}
 \begin{itemize}
-  \item Developed a GUI and command-line manufacturing tester for aircraft
-    multimedia equipment using Python and QML.
-  \item Worked on farm-management and solar-monitoring applications,
-    including straightforward React web interfaces and Python services.
+  \item Developed software for testing aircraft multimedia equipment during manufacturing.
+    Built both graphical and command-line interfaces.
+  \item Contributed to applications for farm management and solar panel monitoring.
 \end{itemize}
 
 \cventry{FPGA-based SDR board}{July 2020 — April 2022}{SibSUTI / Hochschule Anhalt · Altium Designer, SystemVerilog, Quartus, Questa}
 \begin{itemize}
-  \item Designed a six-layer SDR board with FPGA, RF modulation/demodulation,
-    filters, Ethernet, USB and GPIO; manufactured and tested a prototype.
-  \item Designed RF filters and the digital subsystem; validated basic
-    hardware functionality on the prototype.
+  \item Designed a six-layer board for testing wireless protocols, including RF filters
+    and an FPGA subsystem with Ethernet, USB and GPIO interfaces.
+  \item Built a prototype and verified the basic operation of its main components.
 \end{itemize}
 
 \cventry{Wireless protocol on SDR}{May 2019 — July 2020}{SibSUTI · C/C++, Verilog, HackRF, Intel Cyclone 10, BeagleBone PRU}
-Developed a wireless protocol, modified HackRF firmware and implemented
-carrier, bit and frame synchronization using FPGA and PRU processing.
+Modified HackRF firmware and implemented carrier, bit and frame synchronization
+on an FPGA. Used BeagleBone PRU cores to process packet payloads.
 
 \section*{Education}
 \cventry{Siberian State University of Telecommunications and Informatics}{2013 — 2020}{SibSUTI · Novosibirsk, Russia}
 Bachelor's and Master's degrees in telecommunications, networks and switching
-systems. Additional research during doctoral studies.
+systems. Conducted research during doctoral studies.
 
 \section*{Languages \& interests}
-\cvskill{Languages}{Russian — native; English — B1.}
+\cvskill{Languages}{Russian — native, English — B1.}
 \cvskill{Interests}{Linux, electronics and SDR, Home Assistant and home automation.}
 
 \end{document}
